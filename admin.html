@@ -1,0 +1,546 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/Assets/genetic-modification_4080099.png">
+    <title>Member Dashboard - BioAI Lab</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb', // Royal Blue
+                        secondary: '#0f172a', // Slate 900
+                        success: '#10b981', // Emerald
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .chart-container { position: relative; height: 300px; width: 100%; }
+        
+        /* Utility to hide/show views */
+        .view-section { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .view-section.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Active Nav Styling */
+        .nav-item.active { background-color: rgba(37, 99, 235, 0.1); color: #2563eb; font-weight: 600; }
+        .dark .nav-item.active { background-color: rgba(37, 99, 235, 0.2); color: #60a5fa; }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <aside id="sidebar" class="bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 w-64 flex-shrink-0 fixed lg:static inset-y-0 left-0 z-30 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col h-full rtl:left-auto rtl:right-0 rtl:border-l rtl:border-r-0 rtl:translate-x-full lg:rtl:translate-x-0">
+            
+            <div class="h-16 flex items-center px-6 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-2 text-slate-900 dark:text-white">
+                    <div class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center">
+                        <i class="ph-fill ph-dna text-xl"></i>
+                    </div>
+                    <a href="index.html">
+                        <span class="font-bold text-lg">BioAI<span class="text-primary">Lab</span></span>
+                    </a>
+                </div>
+                <button onclick="toggleSidebar()" class="lg:hidden ml-auto p-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 rtl:mr-auto rtl:ml-0">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto py-6 px-3 space-y-1">
+                <p class="px-3 text-xs font-bold text-slate-400 uppercase mb-2 tracking-wider">Main</p>
+                
+                <button onclick="switchTab('dashboard', this)" class="nav-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                    <i class="ph-bold ph-squares-four text-lg"></i> Dashboard
+                </button>
+                <button onclick="switchTab('resources', this)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                    <i class="ph-bold ph-flask text-lg"></i> Shared Resources
+                </button>
+                <button onclick="switchTab('booking', this)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                    <i class="ph-bold ph-calendar-check text-lg"></i> Equipment Booking
+                </button>
+                <button onclick="switchTab('publish', this)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                    <i class="ph-bold ph-article text-lg"></i> Publish Findings
+                </button>
+
+                <div class="my-4 border-t border-slate-100 dark:border-slate-800"></div>
+                
+                <p class="px-3 text-xs font-bold text-slate-400 uppercase mb-2 tracking-wider">Settings</p>
+                <button onclick="switchTab('team', this)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                    <i class="ph-bold ph-users text-lg"></i> Team Members
+                </button>
+                <button onclick="switchTab('settings', this)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                    <i class="ph-bold ph-gear text-lg"></i> Lab Settings
+                </button>
+            </div>
+
+            <div class="p-4 border-t border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    <img src="Assets/index t1" alt="User" class="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-700">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-slate-900 dark:text-white truncate">Dr. Sarah Jenkins</p>
+                        <p class="text-xs text-slate-500 truncate">Lead Researcher</p>
+                    </div>
+                    <a href="login.html" class="text-slate-400 hover:text-red-500 transition">
+                        <i class="ph-bold ph-sign-out text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-20 hidden lg:hidden backdrop-blur-sm transition-opacity"></div>
+
+        <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            
+            <header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 sm:px-6 lg:px-8 z-10 flex-shrink-0">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+                        <i class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                    <h1 id="page-title" class="text-lg font-bold text-slate-900 dark:text-white hidden sm:block">Dashboard</h1>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="toggleDirection()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold w-10 h-10 flex items-center justify-center">
+                        <span id="dir-text">LTR</span>
+                    </button>
+                    <button onclick="toggleTheme()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-yellow-500 transition-transform active:scale-95">
+                        <i id="theme-icon" class="ph-fill ph-sun text-xl"></i>
+                    </button>
+                    <a href="index.html" class="ml-2 px-4 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-600 transition shadow-md">
+                        Home
+                    </a>
+                </div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+                
+                <div id="dashboard-view" class="view-section active">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/30 text-primary flex items-center justify-center text-2xl"><i class="ph-fill ph-flask"></i></div>
+                            <div><p class="text-xs text-slate-500 font-bold uppercase tracking-wide">Active Experiments</p><h3 class="text-2xl font-bold text-slate-900 dark:text-white">12</h3></div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 flex items-center justify-center text-2xl"><i class="ph-fill ph-check-circle"></i></div>
+                            <div><p class="text-xs text-slate-500 font-bold uppercase tracking-wide">Equipment Avail.</p><h3 class="text-2xl font-bold text-slate-900 dark:text-white">85%</h3></div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-600 flex items-center justify-center text-2xl"><i class="ph-fill ph-file-text"></i></div>
+                            <div><p class="text-xs text-slate-500 font-bold uppercase tracking-wide">Publications</p><h3 class="text-2xl font-bold text-slate-900 dark:text-white">42</h3></div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 flex items-center justify-center text-2xl"><i class="ph-fill ph-users"></i></div>
+                            <div><p class="text-xs text-slate-500 font-bold uppercase tracking-wide">Team Members</p><h3 class="text-2xl font-bold text-slate-900 dark:text-white">18</h3></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Research Output (2025)</h3>
+                                <button class="text-xs text-primary font-bold hover:underline">Download Report</button>
+                            </div>
+                            <div class="chart-container"><canvas id="outputChart"></canvas></div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Equipment Usage</h3>
+                                <button class="text-xs text-primary font-bold hover:underline">Manage Equipment</button>
+                            </div>
+                            <div class="chart-container flex justify-center"><canvas id="equipmentChart"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Recent Lab Activity</h3>
+                            <a href="#" class="text-sm text-primary font-medium hover:underline">View All</a>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 dark:bg-slate-800/50 text-xs font-bold uppercase text-slate-500 border-b border-slate-100 dark:border-slate-800">
+                                        <th class="px-6 py-4">User</th>
+                                        <th class="px-6 py-4">Action</th>
+                                        <th class="px-6 py-4">Date</th>
+                                        <th class="px-6 py-4">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-sm divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                                        <td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Dr. Sarah Jenkins</td>
+                                        <td class="px-6 py-4 text-slate-600 dark:text-slate-400">Booked Microscope B</td>
+                                        <td class="px-6 py-4 text-slate-500">Oct 24, 2025</td>
+                                        <td class="px-6 py-4"><span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs font-bold">Pending</span></td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                                        <td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Mike Ross</td>
+                                        <td class="px-6 py-4 text-slate-600 dark:text-slate-400">Published "Genomic Variants"</td>
+                                        <td class="px-6 py-4 text-slate-500">Oct 23, 2025</td>
+                                        <td class="px-6 py-4"><span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-bold">Approved</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="resources-view" class="view-section">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-primary transition group cursor-pointer">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center text-primary">
+                                    <i class="ph-fill ph-database text-2xl"></i>
+                                </div>
+                                <button class="text-slate-400 hover:text-primary"><i class="ph-bold ph-dots-three text-xl"></i></button>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Oncology Dataset v4</h3>
+                            <p class="text-sm text-slate-500 mb-4">Updated 2 days ago by Sarah</p>
+                            <div class="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full w-max">
+                                <i class="ph-bold ph-hard-drives"></i> 4.2 GB
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-primary transition group cursor-pointer">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center text-orange-600">
+                                    <i class="ph-fill ph-file-code text-2xl"></i>
+                                </div>
+                                <button class="text-slate-400 hover:text-primary"><i class="ph-bold ph-dots-three text-xl"></i></button>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Analysis_Pipeline.py</h3>
+                            <p class="text-sm text-slate-500 mb-4">Updated 5 hours ago by Mike</p>
+                            <div class="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full w-max">
+                                <i class="ph-bold ph-code"></i> Python
+                            </div>
+                        </div>
+                        <button class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl flex flex-col items-center justify-center text-slate-500 hover:text-primary hover:border-primary hover:bg-slate-50 dark:hover:bg-slate-800/50 transition h-full min-h-[180px]">
+                            <i class="ph-bold ph-plus text-3xl mb-2"></i>
+                            <span class="font-bold text-sm">Upload New Resource</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="booking-view" class="view-section">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Available Equipment</h3>
+                            <div class="flex gap-2">
+                                <input type="date" class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-primary">
+                            </div>
+                        </div>
+                        <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                            <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center text-slate-400 text-3xl">
+                                        <i class="ph-fill ph-microscope"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-900 dark:text-white">Electron Microscope Z-200</h4>
+                                        <p class="text-sm text-slate-500">Room 304 • Lab Wing A</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold">Available Now</span>
+                                    <button class="px-4 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-600 transition">Book Slot</button>
+                                </div>
+                            </div>
+                            <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center text-slate-400 text-3xl">
+                                        <i class="ph-fill ph-thermometer"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-900 dark:text-white">PCR Thermal Cycler</h4>
+                                        <p class="text-sm text-slate-500">Room 302 • Lab Wing B</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-bold">In Use</span>
+                                    <button class="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400 text-sm font-bold rounded-lg cursor-not-allowed">Join Waitlist</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="publish-view" class="view-section">
+                    <div class="max-w-3xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8">
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-6">Submit Research Findings</h3>
+                        <form class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Paper Title</label>
+                                <input type="text" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary text-slate-900 dark:text-white" placeholder="e.g. Novel Genomic Variants in...">
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Category</label>
+                                    <select class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary text-slate-900 dark:text-white">
+                                        <option>Genomics</option>
+                                        <option>Proteomics</option>
+                                        <option>Bioinformatics</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Co-Authors</label>
+                                    <input type="text" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary text-slate-900 dark:text-white" placeholder="Add team members...">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Abstract</label>
+                                <textarea rows="4" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary text-slate-900 dark:text-white" placeholder="Brief summary of findings..."></textarea>
+                            </div>
+                            <div class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-8 text-center cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                                <i class="ph-bold ph-upload-simple text-4xl text-slate-400 mb-2"></i>
+                                <p class="text-sm font-bold text-slate-600 dark:text-slate-300">Click to upload PDF or Dataset</p>
+                                <p class="text-xs text-slate-400 mt-1">Max file size 50MB</p>
+                            </div>
+                            <div class="flex justify-end gap-4">
+                                <button type="button" class="px-6 py-3 border border-slate-200 dark:border-slate-700 rounded-lg font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Save Draft</button>
+                                <button type="submit" class="px-6 py-3 bg-primary text-white rounded-lg font-bold hover:bg-blue-600">Submit for Review</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="team-view" class="view-section">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col items-center text-center">
+                            <img src="Assets/abimg1" alt="Team" class="w-24 h-24 rounded-full object-cover mb-4 border-4 border-slate-50 dark:border-slate-800">
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Prof. Sarah Chen</h3>
+                            <p class="text-sm text-primary font-medium mb-4">Principal Investigator</p>
+                            <div class="flex gap-2">
+                                <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-primary"><i class="ph-fill ph-envelope"></i></button>
+                                <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-primary"><i class="ph-fill ph-chat"></i></button>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col items-center text-center">
+                            <img src="Assets/abimg2" alt="Team" class="w-24 h-24 rounded-full object-cover mb-4 border-4 border-slate-50 dark:border-slate-800">
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Elena Rodriguez</h3>
+                            <p class="text-sm text-slate-500 mb-4">PhD Candidate</p>
+                            <div class="flex gap-2">
+                                <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-primary"><i class="ph-fill ph-envelope"></i></button>
+                                <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-primary"><i class="ph-fill ph-chat"></i></button>
+                            </div>
+                        </div>
+                         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col items-center text-center">
+                            <img src="Assets/abimg3" alt="Team" class="w-24 h-24 rounded-full object-cover mb-4 border-4 border-slate-50 dark:border-slate-800">
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">David Okonjo</h3>
+                            <p class="text-sm text-slate-500 mb-4">Data Scientist</p>
+                            <div class="flex gap-2">
+                                <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-primary"><i class="ph-fill ph-envelope"></i></button>
+                                <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-primary"><i class="ph-fill ph-chat"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="settings-view" class="view-section">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <div class="p-6 border-b border-slate-200 dark:border-slate-800">
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">General Configuration</h3>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white">Email Notifications</h4>
+                                    <p class="text-sm text-slate-500">Receive updates on equipment availability.</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <hr class="border-slate-100 dark:border-slate-800">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white">Data Sharing</h4>
+                                    <p class="text-sm text-slate-500">Automatically share published datasets with team.</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <hr class="border-slate-100 dark:border-slate-800">
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white mb-2">API Key</h4>
+                                <div class="flex gap-2">
+                                    <input type="password" value="sk_test_123456789" class="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2 text-sm" readonly>
+                                    <button class="px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg font-bold text-sm hover:bg-slate-200">Regenerate</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // --- 1. TAB SWITCHING LOGIC ---
+        function switchTab(tabId, navElement) {
+            // 1. Hide all views
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // 2. Show selected view
+            document.getElementById(tabId + '-view').classList.add('active');
+
+            // 3. Update Nav Styling
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.remove('active');
+            });
+            navElement.classList.add('active');
+
+            // 4. Update Header Title
+            const titles = {
+                'dashboard': 'Dashboard',
+                'resources': 'Shared Resources',
+                'booking': 'Equipment Booking',
+                'publish': 'Publish Findings',
+                'team': 'Team Members',
+                'settings': 'Lab Settings'
+            };
+            document.getElementById('page-title').innerText = titles[tabId];
+
+            // 5. Close sidebar on mobile if open
+            if (window.innerWidth < 1024) {
+                const sidebar = document.getElementById('sidebar');
+                if (!sidebar.classList.contains('-translate-x-full')) {
+                    toggleSidebar();
+                }
+            }
+        }
+
+        // --- 2. THEME LOGIC ---
+        const html = document.documentElement;
+        const themeIcon = document.getElementById('theme-icon');
+
+        function toggleTheme() {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.theme = isDark ? 'dark' : 'light';
+            themeIcon.classList.replace(isDark ? 'ph-sun' : 'ph-moon', isDark ? 'ph-moon' : 'ph-sun');
+            updateChartsTheme(isDark);
+        }
+
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+            themeIcon.classList.replace('ph-sun', 'ph-moon');
+        }
+
+        // --- 3. LTR/RTL TOGGLE ---
+        const dirText = document.getElementById('dir-text');
+        function toggleDirection() {
+            const current = html.getAttribute('dir') || 'ltr';
+            const next = current === 'ltr' ? 'rtl' : 'ltr';
+            html.setAttribute('dir', next);
+            dirText.innerText = next.toUpperCase();
+        }
+
+        // --- 4. SIDEBAR LOGIC ---
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        // --- 5. CHART.JS ---
+        function getThemeColors(isDark) {
+            return {
+                grid: isDark ? '#334155' : '#e2e8f0',
+                text: isDark ? '#94a3b8' : '#64748b'
+            };
+        }
+
+        const isDarkInit = html.classList.contains('dark');
+        const colors = getThemeColors(isDarkInit);
+
+        const ctxOutput = document.getElementById('outputChart').getContext('2d');
+        const outputChart = new Chart(ctxOutput, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Papers Published',
+                    data: [2, 4, 3, 6, 8, 12],
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { grid: { color: colors.grid }, ticks: { color: colors.text } },
+                    x: { grid: { display: false }, ticks: { color: colors.text } }
+                }
+            }
+        });
+
+        const ctxEquip = document.getElementById('equipmentChart').getContext('2d');
+        const equipmentChart = new Chart(ctxEquip, {
+            type: 'doughnut',
+            data: {
+                labels: ['Microscope', 'PCR', 'Centrifuge', 'Sequencer'],
+                datasets: [{
+                    data: [35, 25, 20, 20],
+                    backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#8b5cf6'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { 
+                    legend: { position: 'bottom', labels: { color: colors.text } } 
+                }
+            }
+        });
+
+        function updateChartsTheme(isDark) {
+            const newColors = getThemeColors(isDark);
+            
+            outputChart.options.scales.y.grid.color = newColors.grid;
+            outputChart.options.scales.y.ticks.color = newColors.text;
+            outputChart.options.scales.x.ticks.color = newColors.text;
+            outputChart.update();
+
+            equipmentChart.options.plugins.legend.labels.color = newColors.text;
+            equipmentChart.update();
+        }
+    </script>
+</body>
+</html>

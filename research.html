@@ -1,0 +1,773 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" href="/Assets/genetic-modification_4080099.png">
+
+    <title>BioAI Lab - Translational Research</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb', // Royal Blue
+                        secondary: '#0f172a', // Slate 900
+                        accent: '#06b6d4', // Cyan
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        body, div, section, nav, a, p, h1, h2, h3, button {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-950 dark:text-gray-100 flex flex-col min-h-screen">
+
+<nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-gray-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+            
+            <a href="index.html" class="flex-shrink-0 flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center group-hover:rotate-12 transition">
+                    <i class="ph-fill ph-dna text-xl"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight">BioAI<span class="text-primary">Lab</span></span>
+            </a>
+
+            <div class="hidden lg:flex space-x-6 xl:space-x-8 items-center text-sm font-medium">
+                
+                <a href="index.html" class="nav-link relative group hover:text-primary transition-colors py-2 text-gray-700 dark:text-gray-300">
+                    <span>Home1</span>
+                    <span class="underline-bar absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+
+                <a href="home2.html" class="nav-link relative group hover:text-primary transition-colors py-2 text-gray-700 dark:text-gray-300">
+                    <span>Home2</span>
+                    <span class="underline-bar absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+
+                <a href="about.html" class="nav-link relative group hover:text-primary transition-colors py-2 text-gray-700 dark:text-gray-300">
+                    <span>About Us</span>
+                    <span class="underline-bar absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+
+                <a href="research.html" class="nav-link relative group hover:text-primary transition-colors py-2 text-gray-700 dark:text-gray-300">
+                    <span>Research Focus</span>
+                    <span class="underline-bar absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+
+                <a href="projects.html" class="nav-link relative group hover:text-primary transition-colors py-2 text-gray-700 dark:text-gray-300">
+                    <span>Projects</span>
+                    <span class="underline-bar absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                
+                
+
+                <a href="contact.html" class="nav-link relative group hover:text-primary transition-colors py-2 text-gray-700 dark:text-gray-300">
+                    <span>Contact</span>
+                    <span class="underline-bar absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <div class="relative group">
+                    <button class="flex items-center gap-1 hover:text-primary transition focus:outline-none relative group/btn py-2 text-gray-700 dark:text-gray-300">
+                        <span>Dashboard</span>
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover/btn:w-full"></span>
+                        <i class="ph-bold ph-caret-down text-xs mt-0.5 group-hover:rotate-180 transition-transform"></i>
+                    </button>
+                    
+                    <div class="absolute left-0 mt-2 w-48 rounded-xl shadow-lg bg-white dark:bg-slate-900 ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-left">
+                        <div class="py-1">
+                            <a href="admin.html" class="nav-link block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary">
+                                <i class="ph-bold ph-user-gear mr-2"></i> Admin Panel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="login.html" class="px-5 py-2.5 bg-primary text-white rounded-lg hover:bg-blue-600 transition shadow-lg shadow-blue-500/30 text-sm font-semibold">Join Us</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="toggleDirection()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 text-xs font-bold border border-gray-200 dark:border-slate-700 w-10">
+                    <span id="dir-text">LTR</span>
+                </button>
+                <button onclick="toggleTheme()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 text-yellow-500 dark:text-yellow-300 transition-transform active:scale-95">
+                    <i id="theme-icon" class="ph-fill ph-sun text-xl"></i>
+                </button>
+                <button class="lg:hidden p-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg transition" onclick="toggleMobileMenu()">
+                    <i class="ph ph-list text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-gray-200 dark:border-slate-800 absolute w-full left-0 shadow-xl transition-all duration-300 ease-in-out">
+        <div class="px-4 pt-4 pb-6 space-y-2">
+            
+            <a href="index.html" class="nav-link-mobile block px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 font-medium group transition text-gray-700 dark:text-gray-300">
+                <span class="relative">
+                    Home1
+                    <span class="underline-bar-mobile absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </span>
+            </a>
+
+            <a href="home2.html" class="nav-link-mobile block px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 font-medium group transition text-gray-700 dark:text-gray-300">
+                <span class="relative">
+                    Home2
+                    <span class="underline-bar-mobile absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </span>
+            </a>
+
+            <a href="about.html" class="nav-link-mobile block px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 font-medium group transition text-gray-700 dark:text-gray-300">
+                <span class="relative">
+                    About Us
+                    <span class="underline-bar-mobile absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </span>
+            </a>
+
+            <a href="research.html" class="nav-link-mobile block px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 font-medium group transition text-gray-700 dark:text-gray-300">
+                <span class="relative">
+                    Research Focus
+                    <span class="underline-bar-mobile absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </span>
+            </a>
+
+            <a href="projects.html" class="nav-link-mobile block px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 font-medium group transition text-gray-700 dark:text-gray-300">
+                <span class="relative">
+                    Projects
+                    <span class="underline-bar-mobile absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </span>
+            </a>
+
+            <div class="border-t border-gray-100 dark:border-slate-800 my-2"></div>
+            
+            <div class="px-4 py-2">
+                <p class="text-xs font-bold text-gray-400 uppercase mb-2 tracking-wider">Dashboard</p>
+                <a href="admin.html" class="nav-link-mobile flex items-center gap-2 px-3 py-2 -ml-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 text-sm group text-gray-700 dark:text-gray-300">
+                    <i class="ph-bold ph-user-gear text-primary"></i>
+                    <span class="relative">
+                        Admin Panel
+                        <span class="underline-bar-mobile absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="border-t border-gray-100 dark:border-slate-800 my-2"></div>
+
+            <a href="contact.html" class="nav-link-mobile block px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 font-medium group transition text-gray-700 dark:text-gray-300">
+                <span class="relative">
+                    Contact
+                    <span class="underline-bar-mobile absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </span>
+            </a>
+
+            <a href="login.html" class="block w-full text-center mt-6 px-6 py-3 bg-primary text-white rounded-xl font-bold hover:bg-blue-600 transition shadow-lg shadow-blue-500/20">
+                Join the Team
+            </a>
+        </div>
+    </div>
+</nav>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Get current URL path
+        const currentPath = window.location.pathname;
+        const pageName = currentPath.split("/").pop(); // Gets 'index.html', 'about.html', etc.
+
+        // --- Desktop Active State Logic ---
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        navLinks.forEach(link => {
+            const linkHref = link.getAttribute('href');
+            // Check if link matches current page (or if root / matches index.html)
+            if (linkHref === currentPath || linkHref === pageName || (currentPath === '/' && linkHref.includes('index'))) {
+                // 1. Change text color to Primary
+                link.classList.add('text-primary', 'font-bold');
+                link.classList.remove('text-gray-700', 'dark:text-gray-300');
+                
+                // 2. Make the underline full width permanent
+                const underline = link.querySelector('.underline-bar');
+                if (underline) {
+                    underline.classList.remove('w-0');
+                    underline.classList.add('w-full');
+                }
+            }
+        });
+
+        // --- Mobile Active State Logic ---
+        const mobileLinks = document.querySelectorAll('.nav-link-mobile');
+        
+        mobileLinks.forEach(link => {
+            const linkHref = link.getAttribute('href');
+            if (linkHref === currentPath || linkHref === pageName || (currentPath === '/' && linkHref.includes('index'))) {
+                // 1. Add background tint or text highlight
+                link.classList.add('bg-blue-50', 'dark:bg-slate-800', 'text-primary');
+                link.classList.remove('text-gray-700', 'dark:text-gray-300');
+                
+                // 2. Activate mobile underline
+                const underline = link.querySelector('.underline-bar-mobile');
+                if (underline) {
+                    underline.classList.remove('w-0');
+                    underline.classList.add('w-full');
+                }
+            }
+        });
+    });
+</script>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-24">
+    
+    <div class="flex flex-col lg:flex-row gap-12 lg:gap-8 xl:gap-20">
+        
+        <aside class="hidden lg:block w-56 xl:w-64 flex-shrink-0">
+            <div class="sticky top-28">
+                <h5 class="font-bold text-slate-900 dark:text-white mb-6 px-3 border-l-4 border-primary">Contents</h5>
+                <nav class="space-y-1">
+                    <a href="#overview" class="block px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-all">1. Overview</a>
+                    <a href="#themes" class="block px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-all">2. Research Themes</a>
+                    <a href="#questions" class="block px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-all">3. Key Questions</a>
+                    <a href="#methodology" class="block px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-all">4. Methodology</a>
+                    <a href="#projects" class="block px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-all">5. Projects</a>
+                    <a href="#findings" class="block px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-all">6. Key Findings</a>
+                    <a href="#publications" class="block px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-all">7. Publications</a>
+                    <a href="#collaboration" class="block px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-all">8. Collaboration</a>
+                    <a href="#future" class="block px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-all">9. Future Vision</a>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="flex-1 min-w-0 space-y-20 lg:space-y-32">
+            
+            <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden border-b border-slate-200 dark:border-slate-800 -mx-4 sm:-mx-6 lg:mx-0 px-4 sm:px-6 lg:px-0">
+                <div class="absolute inset-0 -z-10 h-full w-full bg-white dark:bg-slate-950 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+                <div class="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-primary/20 opacity-20 blur-[100px]"></div>
+
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-12 xl:gap-20 items-center">
+                        
+                        <div class="max-w-2xl mx-auto text-center xl:text-left">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-slate-800 text-primary text-xs font-bold uppercase tracking-wide mb-6 border border-blue-100 dark:border-slate-700">
+                                <span class="relative flex h-2 w-2">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                                </span>
+                                Translational Research
+                            </div>
+
+                            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight mb-6">
+                                Decoding Biology with <br>
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Artificial Intelligence</span>
+                            </h1>
+
+                            <p class="text-lg text-slate-600 dark:text-slate-400 mb-8 leading-relaxed xl:max-w-xl">
+                                We bridge the gap between complex genomic data and clinical application. Our lab develops interpreting algorithms to uncover the fundamental rules of life and disease.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center xl:justify-start items-center">
+                                <a href="#themes" class="w-full sm:w-auto px-8 py-4 bg-primary text-white font-bold rounded-xl hover:bg-blue-600 transition shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 text-sm lg:text-base">
+                                    Explore Focus Areas <i class="ph-bold ph-arrow-down"></i>
+                                </a>
+                                <a href="#publications" class="w-full sm:w-auto px-8 py-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center justify-center gap-2 text-sm lg:text-base">
+                                    <i class="ph-bold ph-file-text"></i> Latest Publications
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="relative hidden xl:block">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-cyan-500/10 rounded-full blur-2xl"></div>
+                            
+                            <div class="relative z-10 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200 dark:border-slate-700 rounded-2xl p-8 shadow-2xl">
+                                
+                                <div class="flex items-center justify-between mb-8">
+                                    <div>
+                                        <h3 class="font-bold text-slate-900 dark:text-white">Research Impact</h3>
+                                        <p class="text-xs text-slate-500">Live metrics from our lab</p>
+                                    </div>
+                                    <div class="h-8 w-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                                        <i class="ph-bold ph-chart-line-up text-primary"></i>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="p-4 bg-white dark:bg-slate-950 rounded-xl border border-slate-100 dark:border-slate-800">
+                                        <div class="text-2xl font-bold text-slate-900 dark:text-white mb-1">42+</div>
+                                        <div class="text-xs text-slate-500 font-medium uppercase tracking-wide">Publications</div>
+                                    </div>
+                                    <div class="p-4 bg-white dark:bg-slate-950 rounded-xl border border-slate-100 dark:border-slate-800">
+                                        <div class="text-2xl font-bold text-slate-900 dark:text-white mb-1">15</div>
+                                        <div class="text-xs text-slate-500 font-medium uppercase tracking-wide">Active Grants</div>
+                                    </div>
+                                    <div class="p-4 bg-white dark:bg-slate-950 rounded-xl border border-slate-100 dark:border-slate-800">
+                                        <div class="text-2xl font-bold text-slate-900 dark:text-white mb-1">8</div>
+                                        <div class="text-xs text-slate-500 font-medium uppercase tracking-wide">Software Tools</div>
+                                    </div>
+                                    <div class="p-4 bg-white dark:bg-slate-950 rounded-xl border border-slate-100 dark:border-slate-800">
+                                        <div class="text-2xl font-bold text-slate-900 dark:text-white mb-1">120+</div>
+                                        <div class="text-xs text-slate-500 font-medium uppercase tracking-wide">Citations (2025)</div>
+                                    </div>
+                                </div>
+
+                                <div class="absolute -bottom-5 -right-5 bg-primary text-white p-4 rounded-xl shadow-lg flex items-center gap-3 animate-bounce" style="animation-duration: 4s;">
+                                    <i class="ph-fill ph-check-circle text-2xl"></i>
+                                    <div>
+                                        <p class="text-xs font-medium opacity-90">Latest Paper</p>
+                                        <p class="font-bold text-sm">Nature Machine Intel.</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section id="overview" class="scroll-mt-32">
+                <div class="mb-6">
+                    <span class="text-primary font-bold tracking-wider uppercase text-xs md:text-sm">Scope & Philosophy</span>
+                    <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mt-2 mb-6">Research Overview</h1>
+                </div>
+                <div class="prose prose-lg dark:prose-invert text-slate-600 dark:text-slate-400 max-w-none lg:text-base xl:text-lg">
+                    <p class="text-lg md:text-xl leading-relaxed">
+                        Our research addresses fundamental and applied problems at the intersection of <span class="text-slate-900 dark:text-white font-medium">experimental science</span> and <span class="text-slate-900 dark:text-white font-medium">data-driven analysis</span>.
+                    </p>
+                    <p>
+                        We operate on the philosophy that modern medicine requires a dual approach: rigor in wet-lab validation and innovation in computational modeling. Our lab focuses on generating reproducible, impactful results that bridge the gap between raw genomic data and actionable clinical insights.
+                    </p>
+                </div>
+            </section>
+
+            <section id="themes" class="scroll-mt-32 pt-8 border-t border-slate-200 dark:border-slate-800">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-3">
+                    <i class="ph-duotone ph-circles-three-plus text-primary"></i> Focus Areas
+                </h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 xl:gap-6">
+                    <div class="bg-slate-50 dark:bg-slate-900/50 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 hover:shadow-lg transition-shadow duration-300">
+                        <div class="w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-primary mb-4">
+                            <i class="ph-fill ph-brain text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Computational Biology</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">Investigating biological systems using statistical modeling and machine learning to uncover disease mechanisms.</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex gap-2">
+                                <span class="font-bold text-slate-700 dark:text-slate-200">Approach:</span>
+                                <span class="text-slate-500 dark:text-slate-400">Network Analysis, ML</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="font-bold text-slate-700 dark:text-slate-200">Impact:</span>
+                                <span class="text-slate-500 dark:text-slate-400">Novel Drug Targets</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-900/50 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 hover:shadow-lg transition-shadow duration-300">
+                        <div class="w-12 h-12 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400 mb-4">
+                            <i class="ph-fill ph-dna text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Genomic Medicine</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">Translating large-scale genomic data into personalized patient care strategies and risk scores.</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex gap-2">
+                                <span class="font-bold text-slate-700 dark:text-slate-200">Approach:</span>
+                                <span class="text-slate-500 dark:text-slate-400">GWAS, Polygenic Scores</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="font-bold text-slate-700 dark:text-slate-200">Impact:</span>
+                                <span class="text-slate-500 dark:text-slate-400">Early Risk Stratification</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="questions" class="scroll-mt-32 pt-8 border-t border-slate-200 dark:border-slate-800">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-3">
+                    <i class="ph-duotone ph-question text-primary"></i> Core Objectives
+                </h2>
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row gap-4 items-start p-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-900/50 transition">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0 font-bold text-lg">1</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Data Integration</h4>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm lg:text-base">How can multi-modal data (imaging, genomics, EHR) be effectively integrated to improve early disease detection accuracy?</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 items-start p-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-900/50 transition">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0 font-bold text-lg">2</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Explainability</h4>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm lg:text-base">How do we move from "black box" AI predictions to interpretable biological mechanisms that clinicians trust?</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 items-start p-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-900/50 transition">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0 font-bold text-lg">3</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Scalability</h4>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm lg:text-base">Can we develop lightweight algorithms that run efficiently on hospital edge devices without compromising performance?</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="methodology" class="scroll-mt-32 pt-8 border-t border-slate-200 dark:border-slate-800">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-3">
+                    <i class="ph-duotone ph-flask text-primary"></i> Methodology
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 xl:gap-6 text-center">
+                    <div class="p-6 xl:p-8 border border-slate-200 dark:border-slate-800 rounded-2xl hover:border-primary hover:shadow-lg transition-all duration-300 group bg-white dark:bg-slate-950">
+                        <i class="ph-duotone ph-test-tube text-4xl xl:text-5xl text-slate-400 group-hover:text-primary mb-4 xl:mb-6 transition-colors"></i>
+                        <h4 class="text-base xl:text-lg font-bold text-slate-900 dark:text-white mb-2 xl:mb-3">Experimental</h4>
+                        <p class="text-xs xl:text-sm text-slate-500 dark:text-slate-400">CRISPR screening, Single-cell sequencing, Microscopy</p>
+                    </div>
+                    <div class="p-6 xl:p-8 border border-slate-200 dark:border-slate-800 rounded-2xl hover:border-primary hover:shadow-lg transition-all duration-300 group bg-white dark:bg-slate-950">
+                        <i class="ph-duotone ph-code text-4xl xl:text-5xl text-slate-400 group-hover:text-primary mb-4 xl:mb-6 transition-colors"></i>
+                        <h4 class="text-base xl:text-lg font-bold text-slate-900 dark:text-white mb-2 xl:mb-3">Computational</h4>
+                        <p class="text-xs xl:text-sm text-slate-500 dark:text-slate-400">Deep Learning, Bayesian Statistics, Cloud Computing</p>
+                    </div>
+                    <div class="p-6 xl:p-8 border border-slate-200 dark:border-slate-800 rounded-2xl hover:border-primary hover:shadow-lg transition-all duration-300 group bg-white dark:bg-slate-950 sm:col-span-2 lg:col-span-1">
+                        <i class="ph-duotone ph-check-circle text-4xl xl:text-5xl text-slate-400 group-hover:text-primary mb-4 xl:mb-6 transition-colors"></i>
+                        <h4 class="text-base xl:text-lg font-bold text-slate-900 dark:text-white mb-2 xl:mb-3">Validation</h4>
+                        <p class="text-xs xl:text-sm text-slate-500 dark:text-slate-400">In-vitro testing, Clinical cohort cross-validation</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects" class="scroll-mt-32 pt-8 border-t border-slate-200 dark:border-slate-800">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-3">
+                    <i class="ph-duotone ph-kanban text-primary"></i> Active Projects
+                </h2>
+                <div class="space-y-6">
+                    <div class="flex flex-col md:flex-row gap-6 p-6 md:p-8 bg-white dark:bg-slate-900 shadow-sm border border-slate-200 dark:border-slate-800 rounded-2xl transition-all hover:shadow-md">
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-3 mb-3">
+                                <span class="px-2.5 py-1 text-xs font-bold uppercase tracking-wider bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-md">Ongoing</span>
+                                <h3 class="text-lg xl:text-xl font-bold text-slate-900 dark:text-white">Project Neuro-AI</h3>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 mb-4 leading-relaxed text-sm lg:text-base">Developing transformer-based models to predict Alzheimer's progression from longitudinal MRI data with 95% accuracy in early trials.</p>
+                            <a href="#" class="inline-flex items-center text-primary text-sm font-bold hover:underline gap-1">View Preliminary Results <i class="ph-bold ph-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row gap-6 p-6 md:p-8 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl opacity-80 hover:opacity-100 transition-all">
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-3 mb-3">
+                                <span class="px-2.5 py-1 text-xs font-bold uppercase tracking-wider bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300 rounded-md">Completed</span>
+                                <h3 class="text-lg xl:text-xl font-bold text-slate-900 dark:text-white">VariantGraph</h3>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 mb-4 leading-relaxed text-sm lg:text-base">A graph database framework for visualizing complex genetic variant interactions in cancer subtypes.</p>
+                            <a href="#" class="inline-flex items-center text-primary text-sm font-bold hover:underline gap-1">Read Publication <i class="ph-bold ph-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="findings" class="scroll-mt-32 pt-8 border-t border-slate-200 dark:border-slate-800">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-3">
+                    <i class="ph-duotone ph-lightbulb text-primary"></i> Key Contributions
+                </h2>
+                <div class="grid gap-6">
+                    <div class="flex gap-4 items-start">
+                        <div class="mt-1 p-2 bg-yellow-100 dark:bg-yellow-900/30 rounded-full text-yellow-600 dark:text-yellow-400">
+                            <i class="ph-fill ph-star text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Heterogeneous Integration Framework</h4>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm lg:text-base leading-relaxed">Established a new standard for merging transcriptomic and proteomic data, improving classification accuracy by 15% across three distinct cancer datasets.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <div class="mt-1 p-2 bg-yellow-100 dark:bg-yellow-900/30 rounded-full text-yellow-600 dark:text-yellow-400">
+                            <i class="ph-fill ph-star text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Open-Source Tool: BioSeq-Lite</h4>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm lg:text-base leading-relaxed">Released a lightweight sequence aligner optimized for low-resource environments, now used by over 200 labs worldwide.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="publications" class="scroll-mt-32 pt-8 border-t border-slate-200 dark:border-slate-800">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-3">
+                    <i class="ph-duotone ph-scroll text-primary"></i> Selected Outputs
+                </h2>
+                <div class="space-y-4">
+                    <a href="#" class="block p-5 border-l-4 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-primary hover:bg-slate-50 dark:hover:bg-slate-800 transition group">
+                        <p class="text-base lg:text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">"Deep learning for multi-omics integration in oncology."</p>
+                        <p class="text-xs lg:text-sm text-slate-500 mt-1">Smith J, Doe A, et al. <span class="italic">Journal of Computational Biology</span>, 2025.</p>
+                    </a>
+                    <a href="#" class="block p-5 border-l-4 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-primary hover:bg-slate-50 dark:hover:bg-slate-800 transition group">
+                        <p class="text-base lg:text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">"Reproducible pipelines for genomic analysis."</p>
+                        <p class="text-xs lg:text-sm text-slate-500 mt-1">Doe A, Lee B. <span class="italic">Bioinformatics</span>, 2024.</p>
+                    </a>
+                </div>
+                <div class="mt-8">
+                    <a href="#" class="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold rounded-lg hover:opacity-90 transition shadow-lg text-sm lg:text-base">
+                        View Full Publication List <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                </div>
+            </section>
+
+            <section id="collaboration" class="scroll-mt-32 pt-8 border-t border-slate-200 dark:border-slate-800">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+                    <i class="ph-duotone ph-handshake text-primary"></i> Collaboration
+                </h2>
+                <p class="text-base lg:text-lg text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                    We believe science is a team sport. Our lab actively collaborates with clinical partners and industry leaders to ensure our research translates to real-world solutions.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full text-xs lg:text-sm font-semibold text-slate-700 dark:text-slate-300">City Hospital Oncology</span>
+                    <span class="px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full text-xs lg:text-sm font-semibold text-slate-700 dark:text-slate-300">TechBio Solutions Inc.</span>
+                    <span class="px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full text-xs lg:text-sm font-semibold text-slate-700 dark:text-slate-300">National Genomics Institute</span>
+                    <span class="px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full text-xs lg:text-sm font-semibold text-slate-700 dark:text-slate-300">University of Science</span>
+                </div>
+            </section>
+
+            <section id="future" class="scroll-mt-32 pt-8 border-t border-slate-200 dark:border-slate-800">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+                    <i class="ph-duotone ph-telescope text-primary"></i> Future Directions
+                </h2>
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800 p-8 md:p-10 rounded-3xl border border-blue-100 dark:border-slate-700 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl"></div>
+                    <p class="text-base md:text-lg xl:text-xl text-slate-700 dark:text-slate-300 italic font-medium relative z-10 leading-relaxed">
+                        "Our next phase focuses on <strong>Generative Biology</strong> — moving beyond analysis to the design of novel therapeutic proteins using large language models trained on biological sequences."
+                    </p>
+                </div>
+            </section>
+            
+            <section class="relative py-20 lg:py-28 bg-slate-50 dark:bg-slate-900 overflow-hidden transition-colors duration-300 rounded-3xl mt-12 -mx-4 sm:-mx-6 lg:mx-0 px-4 sm:px-6 lg:px-0">
+                
+                <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none rounded-3xl">
+                    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 dark:bg-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 transition-colors duration-300"></div>
+                    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent/10 dark:bg-accent/20 rounded-full blur-[100px] translate-y-1/3 -translate-x-1/4 transition-colors duration-300"></div>
+                    
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-5 dark:opacity-20 transition-opacity duration-300"></div>
+                </div>
+
+                <div class="relative z-10 max-w-4xl mx-auto text-center px-4">
+                    
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium mb-8 transition-colors duration-300 shadow-sm">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                        Currently recruiting PhD Students & Postdocs
+                    </div>
+
+                    <h2 class="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6 tracking-tight transition-colors duration-300">
+                        Ready to shape the future of <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Computational Medicine?</span>
+                    </h2>
+                    
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-10 leading-relaxed max-w-2xl mx-auto transition-colors duration-300">
+                        Whether you are a researcher looking to collaborate, a student seeking mentorship, or an industry partner interested in our technology, we want to hear from you.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="/contact.html" class="w-full sm:w-auto px-8 py-4 bg-primary hover:bg-blue-600 text-white font-bold rounded-xl shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-handshake"></i> Partner with Us
+                        </a>
+                        
+                        <a href="/join.html" class="w-full sm:w-auto px-8 py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm">
+                            View Open Positions <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-4 text-sm text-slate-500 dark:text-slate-500 transition-colors duration-300">
+                        <a href="/login.html" class="hover:text-primary dark:hover:text-white transition flex items-center gap-2"><i class="ph-bold ph-github-logo"></i> Access Data & Code</a>
+                        <a href="/contact.html" class="hover:text-primary dark:hover:text-white transition flex items-center gap-2"><i class="ph-bold ph-download-simple"></i> Download Lab Brochure</a>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+<footer class="bg-slate-900 text-slate-300 py-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+            
+            <div class="lg:col-span-2">
+                <a href="index.html" class="flex items-center gap-2 text-white mb-4">
+                    <i class="ph-fill ph-dna text-2xl text-primary"></i>
+                    <span class="font-bold text-xl">BioAI<span class="text-primary">Lab</span></span>
+                </a>
+                
+                <p class="text-sm text-slate-400 mb-6 max-w-sm">
+                    Advancing the frontier of computational medicine through interdisciplinary research at the intersection of biology and artificial intelligence.
+                </p>
+                
+                <div class="flex space-x-4 mb-8">
+                    <a href="#" class="p-2 rounded-full bg-slate-800 hover:bg-primary hover:text-white transition"><i class="ph-fill ph-twitter-logo"></i></a>
+                    <a href="#" class="p-2 rounded-full bg-slate-800 hover:bg-primary hover:text-white transition"><i class="ph-fill ph-linkedin-logo"></i></a>
+                    <a href="#" class="p-2 rounded-full bg-slate-800 hover:bg-primary hover:text-white transition"><i class="ph-fill ph-github-logo"></i></a>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-bold mb-3 text-sm">Contact Us</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2">
+                            <i class="ph ph-map-pin mt-1 text-primary"></i>
+                            <span>Building 4, Bio Science Lab,<br>London City</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="ph ph-envelope text-primary"></i>
+                            <a href="mailto:info@lab.edu" class="hover:text-white">info@lab.edu</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="index.html" class="hover:text-primary transition">Home</a></li>
+                    <li><a href="home2.html" class="hover:text-primary transition">Home2</a></li>
+                    <li><a href="research.html" class="hover:text-primary transition">Research Areas</a></li>
+                    <li><a href="team.html" class="hover:text-primary transition">Meet the Team</a></li>
+                    <li><a href="contact.html" class="hover:text-primary transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-6">Resources</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-primary transition">Admin Portal</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Intranet</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Datasets</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Code Repositories</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Equipment Booking</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-6">Stay Updated</h4>
+                <p class="text-sm text-slate-400 mb-4">
+                    Subscribe to receive the latest research papers and lab news.
+                </p>
+                <form class="flex flex-col gap-3">
+                    <input 
+                        type="email" 
+                        placeholder="Enter your email" 
+                        class="w-full bg-slate-800 text-white text-sm border border-slate-700 rounded-md px-4 py-2.5 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary placeholder-slate-500 transition"
+                    >
+                    <button 
+                        type="button" 
+                        class="w-full bg-primary hover:bg-primary/90 text-white px-4 py-2.5 rounded-md text-sm font-medium transition flex items-center justify-center gap-2"
+                    >
+                        <span>Subscribe</span>
+                        <i class="ph-bold ph-paper-plane-right"></i>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between text-xs text-slate-500">
+            <p>&copy; 2026 BioAI Lab. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white">Privacy Policy</a>
+                <a href="#" class="hover:text-white">Terms of Use</a>
+                <a href="#" class="hover:text-white">Accessibility</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        // 1. SELECTORS
+        const html = document.documentElement;
+        const mobileMenu = document.getElementById('mobile-menu');
+        const themeIcon = document.getElementById('theme-icon');
+        const dirText = document.getElementById('dir-text');
+
+        // 2. THEME LOGIC
+        function toggleTheme() {
+            html.classList.toggle('dark');
+            if (html.classList.contains('dark')) {
+                localStorage.theme = 'dark';
+                themeIcon.classList.replace('ph-sun', 'ph-moon');
+            } else {
+                localStorage.theme = 'light';
+                themeIcon.classList.replace('ph-moon', 'ph-sun');
+            }
+        }
+
+        // Initialize Theme on Load
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+            themeIcon.classList.replace('ph-sun', 'ph-moon');
+        } else {
+            html.classList.remove('dark');
+            themeIcon.classList.replace('ph-moon', 'ph-sun');
+        }
+
+        // 3. DIRECTION LOGIC (LTR/RTL)
+        function toggleDirection() {
+            const current = html.getAttribute('dir') || 'ltr';
+            const next = current === 'ltr' ? 'rtl' : 'ltr';
+            html.setAttribute('dir', next);
+            dirText.innerText = next.toUpperCase();
+        }
+
+        // 4. MOBILE/TABLET MENU LOGIC
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // 5. SAFE STATS ANIMATION (Only runs if element exists)
+        const statsSection = document.getElementById('impact');
+        if (statsSection) {
+            let animated = false;
+            function animateValue(obj, start, end, duration, isDecimal = false) {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const value = progress * (end - start) + start;
+                    if(obj) obj.innerHTML = isDecimal ? value.toFixed(1) : Math.floor(value);
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !animated) {
+                        // Check if elements exist before animating
+                        if(document.getElementById("stat-pubs")) animateValue(document.getElementById("stat-pubs"), 0, 42, 2000);
+                        if(document.getElementById("stat-funds")) animateValue(document.getElementById("stat-funds"), 0, 2.1, 2000, true);
+                        animated = true;
+                    }
+                });
+            }, { threshold: 0.5 });
+            observer.observe(statsSection);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" href="/Assets/genetic-modification_4080099.png">
+
+    <title>BioAI Lab - Translational Research</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb', // Royal Blue
+                        secondary: '#0f172a', // Slate 900
+                        accent: '#06b6d4', // Cyan
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Smooth transitions for theme switching */
+        body, div, section, nav, a, p, h1, h2, h3, button, span {
+            transition-property: background-color, color, border-color;
+            transition-duration: 300ms;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-950 dark:text-gray-100 flex flex-col min-h-screen">
+
+<nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-gray-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+            
+            <a href="index.html" class="flex-shrink-0 flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center group-hover:rotate-12 transition">
+                    <i class="ph-fill ph-dna text-xl"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight">BioAI<span class="text-primary">Lab</span></span>
+            </a>
+
+            <div class="hidden lg:flex space-x-6 xl:space-x-8 items-center text-sm font-medium">
+                
+                <a href="index.html" class="nav-link relative group hover:text-primary transition-colors py-2 text-gray-700 dark:text-gray-300">
+                    <span>Home1</span>
+                    <span class="underline-bar absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+
+                <a href="home2.html" class="nav-link relative group hover:text-primary transition-colors py-2 text-gray-700 dark:text-gray-300">
+                    <span>Home2</span>
+                    <span class="underline-bar absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+
+                <a href="about.html" class="nav-link relative group hover:text-primary transition-colors py-2 text-gray-700 dark:text-gray-300">
+                    <span>About Us</span>
+                    <span class="underline-bar absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+
+                <a href="research.html" class="nav-link relative group hover:text-primary transition-colors py-2 text-gray-700 dark:text-gray-300">
+                    <span>Research Focus</span>
+                    <span class="underline-bar absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+
+                <a href="projects.html" class="nav-link relative group hover:text-primary transition-colors py-2 text-gray-700 dark:text-gray-300">
+                    <span>Projects</span>
+                    <span class="underline-bar absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                
+                
+
+                <a href="contact.html" class="nav-link relative group hover:text-primary transition-colors py-2 text-gray-700 dark:text-gray-300">
+                    <span>Contact</span>
+                    <span class="underline-bar absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <div class="relative group">
+                    <button class="flex items-center gap-1 hover:text-primary transition focus:outline-none relative group/btn py-2 text-gray-700 dark:text-gray-300">
+                        <span>Dashboard</span>
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover/btn:w-full"></span>
+                        <i class="ph-bold ph-caret-down text-xs mt-0.5 group-hover:rotate-180 transition-transform"></i>
+                    </button>
+                    
+                    <div class="absolute left-0 mt-2 w-48 rounded-xl shadow-lg bg-white dark:bg-slate-900 ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-left">
+                        <div class="py-1">
+                            <a href="admin.html" class="nav-link block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary">
+                                <i class="ph-bold ph-user-gear mr-2"></i> Admin Panel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="login.html" class="px-5 py-2.5 bg-primary text-white rounded-lg hover:bg-blue-600 transition shadow-lg shadow-blue-500/30 text-sm font-semibold">Join Us</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="toggleDirection()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 text-xs font-bold border border-gray-200 dark:border-slate-700 w-10">
+                    <span id="dir-text">LTR</span>
+                </button>
+                <button onclick="toggleTheme()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 text-yellow-500 dark:text-yellow-300 transition-transform active:scale-95">
+                    <i id="theme-icon" class="ph-fill ph-sun text-xl"></i>
+                </button>
+                <button class="lg:hidden p-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg transition" onclick="toggleMobileMenu()">
+                    <i class="ph ph-list text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-gray-200 dark:border-slate-800 absolute w-full left-0 shadow-xl transition-all duration-300 ease-in-out">
+        <div class="px-4 pt-4 pb-6 space-y-2">
+            
+            <a href="index.html" class="nav-link-mobile block px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 font-medium group transition text-gray-700 dark:text-gray-300">
+                <span class="relative">
+                    Home1
+                    <span class="underline-bar-mobile absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </span>
+            </a>
+
+            <a href="home2.html" class="nav-link-mobile block px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 font-medium group transition text-gray-700 dark:text-gray-300">
+                <span class="relative">
+                    Home2
+                    <span class="underline-bar-mobile absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </span>
+            </a>
+
+            <a href="about.html" class="nav-link-mobile block px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 font-medium group transition text-gray-700 dark:text-gray-300">
+                <span class="relative">
+                    About Us
+                    <span class="underline-bar-mobile absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </span>
+            </a>
+
+            <a href="research.html" class="nav-link-mobile block px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 font-medium group transition text-gray-700 dark:text-gray-300">
+                <span class="relative">
+                    Research Focus
+                    <span class="underline-bar-mobile absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </span>
+            </a>
+
+            <a href="projects.html" class="nav-link-mobile block px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 font-medium group transition text-gray-700 dark:text-gray-300">
+                <span class="relative">
+                    Projects
+                    <span class="underline-bar-mobile absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </span>
+            </a>
+
+            <div class="border-t border-gray-100 dark:border-slate-800 my-2"></div>
+            
+            <div class="px-4 py-2">
+                <p class="text-xs font-bold text-gray-400 uppercase mb-2 tracking-wider">Dashboard</p>
+                <a href="admin.html" class="nav-link-mobile flex items-center gap-2 px-3 py-2 -ml-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 text-sm group text-gray-700 dark:text-gray-300">
+                    <i class="ph-bold ph-user-gear text-primary"></i>
+                    <span class="relative">
+                        Admin Panel
+                        <span class="underline-bar-mobile absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="border-t border-gray-100 dark:border-slate-800 my-2"></div>
+
+            <a href="contact.html" class="nav-link-mobile block px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 font-medium group transition text-gray-700 dark:text-gray-300">
+                <span class="relative">
+                    Contact
+                    <span class="underline-bar-mobile absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </span>
+            </a>
+
+            <a href="login.html" class="block w-full text-center mt-6 px-6 py-3 bg-primary text-white rounded-xl font-bold hover:bg-blue-600 transition shadow-lg shadow-blue-500/20">
+                Join the Team
+            </a>
+        </div>
+    </div>
+</nav>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Get current URL path
+        const currentPath = window.location.pathname;
+        const pageName = currentPath.split("/").pop(); // Gets 'index.html', 'about.html', etc.
+
+        // --- Desktop Active State Logic ---
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        navLinks.forEach(link => {
+            const linkHref = link.getAttribute('href');
+            // Check if link matches current page (or if root / matches index.html)
+            if (linkHref === currentPath || linkHref === pageName || (currentPath === '/' && linkHref.includes('index'))) {
+                // 1. Change text color to Primary
+                link.classList.add('text-primary', 'font-bold');
+                link.classList.remove('text-gray-700', 'dark:text-gray-300');
+                
+                // 2. Make the underline full width permanent
+                const underline = link.querySelector('.underline-bar');
+                if (underline) {
+                    underline.classList.remove('w-0');
+                    underline.classList.add('w-full');
+                }
+            }
+        });
+
+        // --- Mobile Active State Logic ---
+        const mobileLinks = document.querySelectorAll('.nav-link-mobile');
+        
+        mobileLinks.forEach(link => {
+            const linkHref = link.getAttribute('href');
+            if (linkHref === currentPath || linkHref === pageName || (currentPath === '/' && linkHref.includes('index'))) {
+                // 1. Add background tint or text highlight
+                link.classList.add('bg-blue-50', 'dark:bg-slate-800', 'text-primary');
+                link.classList.remove('text-gray-700', 'dark:text-gray-300');
+                
+                // 2. Activate mobile underline
+                const underline = link.querySelector('.underline-bar-mobile');
+                if (underline) {
+                    underline.classList.remove('w-0');
+                    underline.classList.add('w-full');
+                }
+            }
+        });
+    });
+</script>
+
+    <div class="h-16"></div>
+
+    <section class="relative pt-16 pb-24 lg:pt-24 overflow-hidden">
+        <div class="absolute inset-0 -z-10 h-full w-full bg-white dark:bg-slate-950 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="absolute top-0 right-0 -z-10 translate-x-1/3 -translate-y-1/4 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-primary text-xs font-bold uppercase tracking-wide mb-6 border border-blue-100 dark:border-blue-800">
+                        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                        Accepting New Clients
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 leading-[1.15]">
+                        Driving Measurable Growth Through <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">Data-Driven</span> Marketing
+                    </h1>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        We help startups and SMEs acquire customers, increase conversions, and scale revenue using performance marketing and advanced analytics.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+                        <a href="contact.html" class="w-full sm:w-auto px-8 py-4 bg-primary hover:bg-blue-600 text-white font-bold rounded-xl shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+                            Get a Free Strategy Call <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto px-8 py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition flex items-center justify-center">
+                            View Our Services
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative hidden lg:block">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-blue-500/20 to-purple-500/20 rounded-full blur-3xl"></div>
+                    <div class="relative z-10 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-6 rotate-2 hover:rotate-0 transition-transform duration-500 ease-out">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <div class="text-xs text-slate-400 uppercase font-semibold">Total Revenue</div>
+                                <div class="text-3xl font-bold text-slate-900 dark:text-white">$124,500</div>
+                            </div>
+                            <div class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 text-xs font-bold rounded-full flex items-center gap-1">
+                                <i class="ph-bold ph-trend-up"></i> +24%
+                            </div>
+                        </div>
+                        <div class="h-48 w-full bg-slate-50 dark:bg-slate-900 rounded-lg flex items-end justify-between px-4 pb-4 gap-2">
+                            <div class="w-full bg-blue-200 dark:bg-blue-900/40 rounded-t h-[40%]"></div>
+                            <div class="w-full bg-blue-300 dark:bg-blue-800/50 rounded-t h-[60%]"></div>
+                            <div class="w-full bg-blue-400 dark:bg-blue-700/60 rounded-t h-[50%]"></div>
+                            <div class="w-full bg-blue-500 dark:bg-blue-600 rounded-t h-[85%]"></div>
+                            <div class="w-full bg-primary rounded-t h-[70%]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="services">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-slate-800 flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i class="ph-fill ph-trend-up text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">SEO & Organic</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Dominate search rankings and drive sustainable long-term traffic.</p>
+                    </div>
+                    <div class="group p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-slate-800 flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i class="ph-fill ph-megaphone text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Paid Ads</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">High-ROI campaigns on Google, Meta, and LinkedIn.</p>
+                    </div>
+                    <div class="group p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-slate-800 flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i class="ph-fill ph-cursor-click text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Conversion</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Turn more visitors into customers by optimizing flows.</p>
+                    </div>
+                    <div class="group p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-slate-800 flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i class="ph-fill ph-robot text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Analytics</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Unified dashboards and automation to scale efficiently.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-10 border-y border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-6">Powering growth for industry leaders</p>
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <span class="text-xl font-bold text-slate-400 dark:text-slate-500 flex items-center gap-2"><i class="ph-fill ph-pinterest-logo text-2xl"></i> Pinterest</span>
+                <span class="text-xl font-bold text-slate-400 dark:text-slate-500 flex items-center gap-2"><i class="ph-fill ph-spotify-logo text-2xl"></i> Spotify</span>
+                <span class="text-xl font-bold text-slate-400 dark:text-slate-500 flex items-center gap-2"><i class="ph-fill ph-stripe-logo text-2xl"></i> Stripe</span>
+                <span class="text-xl font-bold text-slate-400 dark:text-slate-500 flex items-center gap-2"><i class="ph-fill ph-slack-logo text-2xl"></i> Slack</span>
+                <span class="text-xl font-bold text-slate-400 dark:text-slate-500 flex items-center gap-2"><i class="ph-fill ph-dropbox-logo text-2xl"></i> Dropbox</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Our "Growth Loop" Methodology</h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400">
+                    We don't guess. We follow a rigorous 3-step scientific process to unlock revenue.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-blue-200 via-blue-500 to-blue-200 -z-10"></div>
+
+                <div class="relative bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 mx-auto bg-white dark:bg-slate-900 border-4 border-blue-100 dark:border-blue-900 rounded-full flex items-center justify-center text-primary text-2xl font-bold mb-6 relative z-10">1</div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Audit & Strategy</h3>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                        We dig deep into your data to identify leaks in your funnel and high-leverage opportunities before spending a dime.
+                    </p>
+                </div>
+
+                <div class="relative bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 mx-auto bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mb-6 relative z-10 shadow-lg shadow-blue-500/30">2</div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Execute & Optimize</h3>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                        We launch campaigns across channels, testing creatives and audiences rapidly to find the winning formula.
+                    </p>
+                </div>
+
+                <div class="relative bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 mx-auto bg-white dark:bg-slate-900 border-4 border-blue-100 dark:border-blue-900 rounded-full flex items-center justify-center text-primary text-2xl font-bold mb-6 relative z-10">3</div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Scale & Automate</h3>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Once validated, we increase budget on winners and implement automation to sustain growth efficiently.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-slate-50 dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <div>
+                    <div class="inline-block px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full text-xs font-bold mb-4">
+                        CASE STUDY: FINTECH STARTUP
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-6">
+                        How we scaled "PayFlow" to <span class="text-primary">$2.4M ARR</span> in 12 months
+                    </h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-8">
+                        PayFlow was struggling with high CAC on LinkedIn. We restructured their account structure, introduced video creative, and optimized their landing page.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border-l-4 border-primary shadow-sm">
+                            <div class="text-3xl font-bold text-slate-900 dark:text-white">3.5x</div>
+                            <div class="text-sm text-slate-500">Return on Ad Spend</div>
+                        </div>
+                        <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border-l-4 border-primary shadow-sm">
+                            <div class="text-3xl font-bold text-slate-900 dark:text-white">-42%</div>
+                            <div class="text-sm text-slate-500">Cost Per Acquisition</div>
+                        </div>
+                    </div>
+
+                    <a href="#" class="text-primary font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                        Read the full case study <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute inset-0 bg-primary/20 blur-3xl rounded-full"></div>
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Data Dashboard" class="relative rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 grayscale hover:grayscale-0 transition duration-500">
+                    
+                    <div class="absolute -bottom-8 -left-8 md:bottom-8 md:-left-12 bg-white dark:bg-slate-800 p-6 rounded-xl shadow-xl max-w-xs border border-slate-100 dark:border-slate-700">
+                        <div class="flex text-yellow-400 mb-2">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 italic mb-3">
+                            "BioAI Digital transformed our bottom line. The results were immediate and measurable."
+                        </p>
+                        <div class="font-bold text-slate-900 dark:text-white text-sm">— Sarah Jenkins, CEO</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white dark:bg-slate-950">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-slate-900 dark:text-white mb-12">Frequently Asked Questions</h2>
+            
+            <div class="space-y-4">
+                <details class="group bg-slate-50 dark:bg-slate-900 rounded-xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+                    <summary class="flex items-center justify-between font-medium text-slate-900 dark:text-white">
+                        Do you work with startups?
+                        <span class="transition group-open:rotate-180"><i class="ph-bold ph-caret-down"></i></span>
+                    </summary>
+                    <p class="text-slate-500 dark:text-slate-400 mt-4 leading-relaxed text-sm">
+                        Yes! We specialize in Seed to Series B startups looking to find product-market fit and scale their customer acquisition channels.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50 dark:bg-slate-900 rounded-xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+                    <summary class="flex items-center justify-between font-medium text-slate-900 dark:text-white">
+                        How long does it take to see results?
+                        <span class="transition group-open:rotate-180"><i class="ph-bold ph-caret-down"></i></span>
+                    </summary>
+                    <p class="text-slate-500 dark:text-slate-400 mt-4 leading-relaxed text-sm">
+                        For Paid Ads, we typically see initial traction within 2-3 weeks. SEO and organic strategies are long-term plays that compound over 3-6 months.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50 dark:bg-slate-900 rounded-xl p-4 [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+                    <summary class="flex items-center justify-between font-medium text-slate-900 dark:text-white">
+                        What makes you different from other agencies?
+                        <span class="transition group-open:rotate-180"><i class="ph-bold ph-caret-down"></i></span>
+                    </summary>
+                    <p class="text-slate-500 dark:text-slate-400 mt-4 leading-relaxed text-sm">
+                        We don't care about vanity metrics like "likes." We only care about Revenue and ROI. If it doesn't make dollars, it doesn't make sense.
+                    </p>
+                </details>
+            </div>
+
+            <div class="mt-20 bg-primary rounded-3xl p-8 md:p-12 text-center text-white relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                
+                <h2 class="text-3xl font-bold mb-4 relative z-10">Ready to scale your revenue?</h2>
+                <p class="text-blue-100 mb-8 max-w-xl mx-auto relative z-10">
+                    Stop wasting budget on guesswork. Let's build a predictable growth engine for your business.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
+                    <button class="px-8 py-4 bg-white text-primary font-bold rounded-xl hover:bg-blue-50 transition shadow-xl">
+                        Book Strategy Call
+                    </button>
+                    <button class="px-8 py-4 bg-blue-700 text-white font-bold rounded-xl hover:bg-blue-800 transition">
+                        Join Us
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+<footer class="bg-slate-900 text-slate-300 py-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+            
+            <div class="lg:col-span-2">
+                <a href="index.html" class="flex items-center gap-2 text-white mb-4">
+                    <i class="ph-fill ph-dna text-2xl text-primary"></i>
+                    <span class="font-bold text-xl">BioAI<span class="text-primary">Lab</span></span>
+                </a>
+                
+                <p class="text-sm text-slate-400 mb-6 max-w-sm">
+                    Advancing the frontier of computational medicine through interdisciplinary research at the intersection of biology and artificial intelligence.
+                </p>
+                
+                <div class="flex space-x-4 mb-8">
+                    <a href="#" class="p-2 rounded-full bg-slate-800 hover:bg-primary hover:text-white transition"><i class="ph-fill ph-twitter-logo"></i></a>
+                    <a href="#" class="p-2 rounded-full bg-slate-800 hover:bg-primary hover:text-white transition"><i class="ph-fill ph-linkedin-logo"></i></a>
+                    <a href="#" class="p-2 rounded-full bg-slate-800 hover:bg-primary hover:text-white transition"><i class="ph-fill ph-github-logo"></i></a>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-bold mb-3 text-sm">Contact Us</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2">
+                            <i class="ph ph-map-pin mt-1 text-primary"></i>
+                            <span>Building 4, Bio Science Lab,<br>London City</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="ph ph-envelope text-primary"></i>
+                            <a href="mailto:info@lab.edu" class="hover:text-white">info@lab.edu</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="index.html" class="hover:text-primary transition">Home</a></li>
+                    <li><a href="home2.html" class="hover:text-primary transition">Home2</a></li>
+                    <li><a href="research.html" class="hover:text-primary transition">Research Areas</a></li>
+                    <li><a href="team.html" class="hover:text-primary transition">Meet the Team</a></li>
+                    <li><a href="contact.html" class="hover:text-primary transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-6">Resources</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-primary transition">Admin Portal</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Intranet</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Datasets</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Code Repositories</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Equipment Booking</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-6">Stay Updated</h4>
+                <p class="text-sm text-slate-400 mb-4">
+                    Subscribe to receive the latest research papers and lab news.
+                </p>
+                <form class="flex flex-col gap-3">
+                    <input 
+                        type="email" 
+                        placeholder="Enter your email" 
+                        class="w-full bg-slate-800 text-white text-sm border border-slate-700 rounded-md px-4 py-2.5 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary placeholder-slate-500 transition"
+                    >
+                    <button 
+                        type="button" 
+                        class="w-full bg-primary hover:bg-primary/90 text-white px-4 py-2.5 rounded-md text-sm font-medium transition flex items-center justify-center gap-2"
+                    >
+                        <span>Subscribe</span>
+                        <i class="ph-bold ph-paper-plane-right"></i>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between text-xs text-slate-500">
+            <p>&copy; 2026 BioAI Lab. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white">Privacy Policy</a>
+                <a href="#" class="hover:text-white">Terms of Use</a>
+                <a href="#" class="hover:text-white">Accessibility</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        // 1. SELECTORS
+        const html = document.documentElement;
+        const mobileMenu = document.getElementById('mobile-menu');
+        const themeIcon = document.getElementById('theme-icon');
+        const dirText = document.getElementById('dir-text');
+
+        // 2. THEME LOGIC
+        function toggleTheme() {
+            html.classList.toggle('dark');
+            if (html.classList.contains('dark')) {
+                localStorage.theme = 'dark';
+                themeIcon.classList.replace('ph-sun', 'ph-moon');
+            } else {
+                localStorage.theme = 'light';
+                themeIcon.classList.replace('ph-moon', 'ph-sun');
+            }
+        }
+
+        // Initialize Theme on Load
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+            themeIcon.classList.replace('ph-sun', 'ph-moon');
+        } else {
+            html.classList.remove('dark');
+            themeIcon.classList.replace('ph-moon', 'ph-sun');
+        }
+
+        // 3. DIRECTION LOGIC (LTR/RTL)
+        function toggleDirection() {
+            const current = html.getAttribute('dir') || 'ltr';
+            const next = current === 'ltr' ? 'rtl' : 'ltr';
+            html.setAttribute('dir', next);
+            dirText.innerText = next.toUpperCase();
+        }
+
+        // 4. MOBILE/TABLET MENU LOGIC
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // 5. SAFE STATS ANIMATION (Only runs if element exists)
+        const statsSection = document.getElementById('impact');
+        if (statsSection) {
+            let animated = false;
+            function animateValue(obj, start, end, duration, isDecimal = false) {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const value = progress * (end - start) + start;
+                    if(obj) obj.innerHTML = isDecimal ? value.toFixed(1) : Math.floor(value);
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !animated) {
+                        // Check if elements exist before animating
+                        if(document.getElementById("stat-pubs")) animateValue(document.getElementById("stat-pubs"), 0, 42, 2000);
+                        if(document.getElementById("stat-funds")) animateValue(document.getElementById("stat-funds"), 0, 2.1, 2000, true);
+                        animated = true;
+                    }
+                });
+            }, { threshold: 0.5 });
+            observer.observe(statsSection);
+        }
+    </script>
+
+</body>
+</html>
